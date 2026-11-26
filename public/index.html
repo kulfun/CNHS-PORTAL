@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Your classes, campus and next steps, all together.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Campus — your student portal</title>
+</head>
+<body>
+  <div class="app-shell" id="app-shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="Campus home"><span class="brand-icon">c.</span><span class="brand-word">campus<span class="brand-period">.</span></span></a>
+      <div class="side-section-label">YOUR SPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span>Home<span class="nav-active-dot"></span></button>
+        <button class="nav-item" data-view="courses"><span class="nav-icon">▦</span>My courses</button>
+        <button class="nav-item" data-view="assignments"><span class="nav-icon">☷</span>Assignments<span class="nav-count" id="nav-count">0</span></button>
+        <button class="nav-item" data-view="schedule"><span class="nav-icon">▧</span>Schedule</button>
+      </nav>
+      <div class="side-section-label campus-label">CAMPUS LIFE</div>
+      <nav class="main-nav" aria-label="Campus navigation">
+        <button class="nav-item" data-view="announcements"><span class="nav-icon">◌</span>Announcements</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip"><div class="tip-spark">✳</div><div class="tip-title">You’re right on track</div><div class="tip-copy">A little progress each day adds up.</div><div class="tip-progress"><span></span></div><div class="tip-footer"><span>YOUR SEMESTER</span><strong>Week 8 of 16</strong></div></div>
+        <div class="profile-row"><div class="avatar" id="side-avatar">S</div><div class="profile-text"><strong id="side-name">Student</strong><span>Student account</span></div><button class="logout-button" id="logout-button" aria-label="Sign out" title="Sign out">↗</button></div>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><button class="mobile-menu" id="mobile-menu" aria-label="Open menu">☰</button><div class="breadcrumb">My campus <span>/</span> <strong id="breadcrumb-page">Home</strong></div><div class="topbar-actions"><span class="today-label" id="today-label"></span><button class="install-button" id="install-button" hidden>↓ &nbsp;Install app</button><div class="online-indicator" title="Connection status"><span></span><span id="online-label">You’re online</span></div><div class="top-avatar" id="top-avatar">S</div></div></header>
+      <section class="page-view" id="page-view" aria-live="polite"></section>
+      <footer class="footer"><span>Made for your next chapter <span class="footer-heart">♥</span></span><span>YOUR CAMPUS, YOUR PACE</span></footer>
+    </main>
+  </div>
+
+  <div class="loading-screen" id="loading-screen"><div class="loading-mark">c.</div><div class="loading-caption">A little space for your big plans.</div><div class="loading-track"><span></span></div></div>
+
+  <div class="auth-screen" id="auth-screen" hidden>
+    <div class="auth-art"><a class="brand auth-brand" href="#"><span class="brand-icon">c.</span><span class="brand-word">campus<span class="brand-period">.</span></span></a><div class="art-copy"><div class="eyebrow"><span></span> YOUR NEXT CHAPTER STARTS HERE</div><h1>Make room<br>for <span>what’s next.</span></h1><p>One calm space for your classes, ideas and everything in between.</p><div class="art-orbit"><div class="orbit-ring ring-one"></div><div class="orbit-ring ring-two"></div><div class="orbit-ring ring-three"></div><div class="orbit-center"><span>c.</span></div><span class="orbit-star star-one">✳</span><span class="orbit-star star-two">✧</span><span class="orbit-star star-three">✳</span><div class="orbit-chip chip-top"><span>✦</span> Your next great idea</div><div class="orbit-chip chip-bottom"><span class="chip-dot"></span> Right where you left off</div></div></div><div class="art-footer">YOUR CAMPUS, YOUR PACE <span>✳</span></div></div>
+    <main class="auth-panel"><div class="auth-form-wrap"><div class="auth-heading"><div class="welcome-pill"><span></span> YOUR STUDENT SPACE</div><h2 id="auth-heading">Good to have you<br>back<span class="brand-period">.</span></h2><p id="auth-subheading">Pick up right where you left off.</p></div><div class="auth-tabs"><button class="auth-tab selected" data-auth-mode="login">Sign in</button><button class="auth-tab" data-auth-mode="register">Create account</button></div><form id="auth-form"><label class="form-label" for="auth-name" id="name-label" hidden>Full name</label><div class="input-wrap" id="name-wrap" hidden><span class="input-icon">◉</span><input id="auth-name" name="name" autocomplete="name" placeholder="Your full name" maxlength="80"></div><label class="form-label" for="auth-email">Email address</label><div class="input-wrap"><span class="input-icon">✉</span><input id="auth-email" name="email" type="email" autocomplete="email" placeholder="you@school.edu" required></div><div class="label-row"><label class="form-label" for="auth-password">Password</label><button class="text-button" type="button" id="password-toggle">Show</button></div><div class="input-wrap"><span class="input-icon">⌑</span><input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" minlength="10" required></div><p class="password-note" id="password-note" hidden>Use at least 10 characters.</p><button class="auth-submit" id="auth-submit" type="submit">Sign in to your space <span>→</span></button><div class="auth-error" id="auth-error" role="alert" hidden></div></form><div class="auth-divider"><span></span> A SPACE THAT’S YOURS <span></span></div><div class="auth-security"><span>♧</span><p>Your account stays yours. Your password is encrypted and kept secure.</p></div><div class="auth-bottom">New around here? <button class="text-button" id="switch-auth">Create your account <span>→</span></button></div></div><div class="auth-panel-footer">By continuing, you agree to your school’s acceptable-use policy.</div></main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

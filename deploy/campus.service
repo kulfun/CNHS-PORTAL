@@ -1,0 +1,23 @@
+[Unit]
+Description=Campus student portal
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+User=campus
+Group=campus
+WorkingDirectory=/opt/campus
+EnvironmentFile=/etc/campus.env
+ExecStart=/usr/bin/node /opt/campus/server.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/campus
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
