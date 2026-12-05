@@ -7,7 +7,8 @@
     "node": ">=20.19"
   },
   "scripts": {
-    "build": "node --check server.js && node --check public/app.js && node --check public/sw.js",
+    "build": "node --check server.js",
+    "build:flutter": "node scripts/build-flutter.mjs",
     "start": "node --env-file-if-exists=.env --env-file-if-exists=.env.local server.js",
     "dev": "node --env-file-if-exists=.env --env-file-if-exists=.env.local --watch server.js"
   },

@@ -1,20 +1,20 @@
 # Campus student portal
 
-Campus is a responsive, installable Progressive Web App served by its own Node.js backend. It uses PostgreSQL for student accounts, course enrollments, assignments, announcements, completion status, and server-side login sessions. It is designed to run directly on an Oracle Cloud Infrastructure Linux virtual machine; a container or Docker is not required.
+Campus is a responsive, installable Flutter web Progressive Web App. Its Node.js Express backend uses PostgreSQL for student accounts, course enrollments, assignments, announcements, completion status, and server-side login sessions. The interface is built from `flutter_app/` into `public/`; Express serves those files and handles the `/api/` routes.
 
 ## What is included
 
 - Responsive student dashboard, courses, assignments, weekly schedule, and campus announcements.
 - Email-and-password sign-up and sign-in, with bcrypt password hashes, rate-limited authentication, and database-backed sessions in HTTP-only cookies.
 - PostgreSQL schema initialization and starter sample courses and assignments on first run.
-- Installable web app manifest, custom app icon, and a service worker that keeps the app shell available offline. Student data is fetched securely from the server when online.
+- Flutter web app with an installable PWA manifest and service worker. Student data is fetched securely from the server when online.
 - Sample systemd service and Caddy HTTPS reverse-proxy configuration under `deploy/`.
 
 This is a working starter portal. Course and assignment content is sample data; the first student account receives the sample courses when they register. A staff administration screen, real school identity provider, password reset email, and school data import are not included yet.
 
 ## Run locally
 
-Requirements: Node.js 20.19 or newer and PostgreSQL 13 or newer.
+Requirements: Flutter SDK, Node.js 20.19 or newer, and PostgreSQL 13 or newer (or Neon).
 
 1. Create a PostgreSQL database and user, then configure the connection string:
 
@@ -27,14 +27,17 @@ Requirements: Node.js 20.19 or newer and PostgreSQL 13 or newer.
 
 2. Copy `.env.example` to `.env`. Set `DATABASE_URL` to the database user, password, host and database. Set `SESSION_SECRET` to a random value of at least 32 characters. For example, generate one with `openssl rand -hex 32`. The app loads `.env` and `.env.local` at startup; `.env.local` overrides `.env` and is ignored by Git, so it can hold credentials pulled from Neon.
 
-3. Install dependencies and start the app:
+3. Build the Flutter web interface, install Node dependencies, and start the app:
 
    ```sh
+   npm run build:flutter
    npm install
    npm start
    ```
 
 4. Open `http://localhost:3000`. Create an account to load the dashboard.
+
+After changing Flutter code, run `npm run build:flutter` and commit both `flutter_app/` and the generated `public/` files. Vercel deploys those files from GitHub; its Node.js build does not need the Flutter SDK.
 
 ## Deploy to Oracle Cloud
 

@@ -1,0 +1,14 @@
+{
+  "name": "Campus — your student portal",
+  "short_name": "Campus",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f3ea",
+  "theme_color": "#f4f3ea",
+  "description": "Your classes, campus and next steps, all together.",
+  "orientation": "any",
+  "icons": [
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
