@@ -22,6 +22,7 @@ class CampusPortal extends StatelessWidget {
           useMaterial3: true,
           scaffoldBackgroundColor: canvas,
           colorScheme: ColorScheme.fromSeed(seedColor: olive),
+          fontFamily: 'PortalSans',
         ),
         home: const PortalPage(),
       );
